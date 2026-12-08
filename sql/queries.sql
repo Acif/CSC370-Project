@@ -13,6 +13,21 @@ LEFT JOIN Ratings AS r
 GROUP BY m.movie_id, m.title
 ORDER BY m.movie_id;
 
+-- Query 2: Compare release date and runtime using SQL three-valued logic.
+-- Comparisons against missing fields can yield UNKNOWN. A known FALSE still
+-- makes the conjunction FALSE, even when the other comparison is UNKNOWN.
+SELECT
+    movie_id,
+    title,
+    COALESCE(CAST(release_date AS CHAR), 'Unknown') AS release_date_display,
+    CASE
+        WHEN (release_date >= '2020-01-01' AND runtime >= 100) IS TRUE THEN 'Matches'
+        WHEN (release_date >= '2020-01-01' AND runtime >= 100) IS FALSE THEN 'Does not match'
+        ELSE 'Unknown'
+    END AS recent_feature_status,
+    release_date IS NULL OR runtime IS NULL AS has_missing_metadata
+FROM Movies
+ORDER BY movie_id;
 
 -- Query 3: Highest-rated movies with at least two user ratings.
 SELECT
@@ -28,7 +43,7 @@ ORDER BY user_rating_average DESC, user_rating_count DESC, m.title;
 -- Query 4: Movies in each genre, including genres without movies.
 SELECT
     g.genre_name,
-    m.title
+    COALESCE(m.title, 'No movies') AS movie_title
 FROM Genres AS g
 LEFT JOIN MovieGenre AS mg ON g.genre_id = mg.genre_id
 LEFT JOIN Movies AS m ON mg.movie_id = m.movie_id
@@ -47,9 +62,9 @@ SELECT
         WHERE md.movie_id = m.movie_id
     ) AS directors
 FROM Movies AS m
-JOIN MovieActor AS ma ON m.movie_id = ma.movie_id
-JOIN Actors AS a ON ma.actor_id = a.actor_id
-ORDER BY m.title, ma.cast_order;
+LEFT JOIN MovieActor AS ma ON m.movie_id = ma.movie_id
+LEFT JOIN Actors AS a ON ma.actor_id = a.actor_id
+ORDER BY m.title, ma.cast_order IS NULL, ma.cast_order, ma.credit_id;
 
 -- Query 6: Number of movies associated with each studio.
 SELECT
@@ -60,7 +75,7 @@ LEFT JOIN MovieStudio AS ms ON s.studio_id = ms.studio_id
 GROUP BY s.studio_id, s.studio_name
 ORDER BY movie_count DESC, s.studio_name;
 
--- Query 7: All reviews for a movie (change 101 to another movie ID).
+-- Query 7: Written reviews for a movie (change 101 to another movie ID).
 SELECT
     m.title,
     u.username,
@@ -70,5 +85,5 @@ SELECT
 FROM Ratings AS r
 JOIN Movies AS m ON r.movie_id = m.movie_id
 JOIN Users AS u ON r.user_id = u.user_id
-WHERE m.movie_id = 101
+WHERE m.movie_id = 101 AND r.review IS NOT NULL
 ORDER BY r.rating_date DESC, u.username;

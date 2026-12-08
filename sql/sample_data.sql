@@ -6,18 +6,20 @@ INSERT INTO Movies (movie_id, title, overview, release_date, runtime, budget, re
 (101, 'The Last Signal', 'A researcher discovers a mysterious transmission.', '2021-04-16', 118.0, 25000000, 76000000, 4.2, 1500),
 (102, 'Midnight Harbor', 'A detective investigates disappearances in a coastal town.', '2020-10-09', 105.0, 12000000, 31000000, 3.8, 840),
 (103, 'Orbit Seven', 'A crew attempts to repair a distant space station.', '2023-07-21', 132.0, 80000000, 210000000, 4.5, 3200),
-(104, 'A Summer Recipe', 'Two siblings reopen a family restaurant.', '2019-06-14', 96.0, 5000000, 19000000, 3.6, 430),
+(104, 'A Summer Recipe', 'Two siblings reopen a family restaurant.', '2019-06-14', NULL, 5000000, 19000000, 3.6, 430),
 (105, 'The Silent Forest', 'A documentary follows wildlife conservation efforts.', '2024-03-08', 88.0, 2000000, 6500000, 4.0, 210),
-(106, 'Glass City', 'An architect uncovers a hidden history.', '2022-11-18', 111.0, 18000000, 47000000, 3.9, 980);
+(106, 'Glass City', 'An architect uncovers a hidden history.', NULL, NULL, NULL, NULL, NULL, 0);
 
 INSERT INTO Genres (genre_id, genre_name) VALUES
-(1, 'Science Fiction'), (2, 'Drama'), (3, 'Mystery'), (4, 'Comedy'), (5, 'Documentary');
+(1, 'Science Fiction'), (2, 'Drama'), (3, 'Mystery'), (4, 'Comedy'), (5, 'Documentary'),
+(6, 'Animation');
 
 INSERT INTO MovieGenre (movie_id, genre_id) VALUES
 (101, 1), (101, 3), (102, 2), (102, 3), (103, 1), (103, 2),
 (104, 2), (104, 4), (105, 5), (106, 2), (106, 3);
 
 
+-- Fixture accounts are disabled for sign-in. Register from the app to sign in.
 INSERT INTO Users (user_id, username, password, email) VALUES
 (1, 'demo_alex', 'DEMO_NOT_A_PASSWORD', 'alex@example.invalid'),
 (2, 'demo_sam', 'DEMO_NOT_A_PASSWORD', 'sam@example.invalid'),
@@ -36,7 +38,7 @@ INSERT INTO Ratings (user_id, movie_id, rating, review) VALUES
 (4, 103, 5.0, 'Very entertaining.'),
 (2, 104, 3.0, 'A pleasant comedy.'),
 (3, 104, 4.0, 'Warm and funny.'),
-(4, 105, 4.5, 'Informative and moving.');
+(4, 105, 4.5, NULL);
 -- Movie 106 intentionally has no user ratings.
 
 INSERT INTO Actors (actor_id, actor_name) VALUES
@@ -52,8 +54,7 @@ INSERT INTO MovieActor (movie_id, actor_id, credit_id, character_name, cast_orde
 (103, 204, 'cast-103-204', 'Engineer Lee', 1),
 (104, 205, 'cast-104-205', 'Alex', 0),
 (104, 206, 'cast-104-206', 'Taylor', 1),
-(105, 204, 'cast-105-204', 'Narrator', 0),
-(106, 203, 'cast-106-203', 'Morgan', 0);
+(105, 204, 'cast-105-204', NULL, NULL);
 
 INSERT INTO Directors (director_id, director_name) VALUES
 (301, 'Quinn Rivera'), (302, 'Harper Blake'), (303, 'Riley Chen'), (304, 'Devon Reed');
