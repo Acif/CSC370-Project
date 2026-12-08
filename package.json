@@ -1,0 +1,15 @@
+{
+  "name": "csc370-movie-rating-system",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app/index.mjs",
+    "benchmark": "node --env-file-if-exists=.env app/benchmark.mjs"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.10.1",
+    "mysql2": "^3.26.1"
+  }
+}
